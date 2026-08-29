@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://to3mr4uqsnoc"]
+
+[ext_resource type="Script" uid="uid://cnqkmeu2adsem" path="res://helpers/assert/UNUSED_StackTraceHelper.cs" id="1_t3g2u"]
+
+[node name="StackTraceHelper" type="Node" unique_id=834426717]
+script = ExtResource("1_t3g2u")

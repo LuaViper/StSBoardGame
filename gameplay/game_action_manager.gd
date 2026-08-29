@@ -1,4 +1,29 @@
-class_name ActionManager
+class_name GameActionManager
+
+var all_actions := AbstractGameActionContainer.new()
+
+# Not _process.
+#func update()->void:
+	#var action = self.actions.front
+	#if(action):
+		#if(action.is_done()):
+			#self.actions.pop_front()
+		#else:
+			#action.update()
+			#if(action.is_done()):
+				#self.actions.pop_front()
+				
+func update()->void:
+	var next_action := all_actions.current_action_search()
+	
+	
+	pass
+	
+	
+
+
+
+
 
 func add_to_bottom(action:AbstractGameAction)->void:
 	# Adds the action to the very bottom of the action list.

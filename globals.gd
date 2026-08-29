@@ -10,14 +10,23 @@ var jar_manager:JarManager
 var install_location = "C:/Program Files (x86)/Steam/steamapps/common/SlayTheSpire/desktop-1.0.jar"
 
 var main:Main
+var _stack_trace_helper
+
 var card_text_helper:CardTextHelper
 var card_library:CardLibrary
 
-var multiplayer_manager:MultiplayerManager
-var play_manager:PlayManager
+var gameplay_loop:GameplayLoop = GameplayLoop.new()
+var game_action_manager:GameActionManager = GameActionManager.new()
+var player_action_manager:PlayerActionManager = PlayerActionManager.new()
 
-var players = []
-var sandbox_player:AbstractPlayer
+var multiplayer_manager:MultiplayerManager
+
+var dungeon:AbstractDungeon
+
+var humans = {}
+var players = {}
+
+@onready var test_human = AbstractHuman.new(0)
 
 var camera_pivot:Marker3D
 var player_perspective_camera:Camera3D
@@ -28,15 +37,39 @@ const CHANNEL_CHAT = 1
 
 func _ready():
 	jar_manager=JarManager.new()
+	dungeon=AbstractDungeon.new()
+	
 	#must setup card_text_helper before card_library
 	card_text_helper=CardTextHelper.new()
 	card_library=CardLibrary.new()	
-	sandbox_player=SandboxPlayer.new()
-	players.append(sandbox_player)
-	play_manager=PlayManager.new()
+	gameplay_loop=GameplayLoop.new()
+	
 	multiplayer_manager=preload("res://actions/multiplayer_manager.tscn").instantiate()
 	# multiplayer_manager.multiplayer will be null until manager is added to the scene tree
 	add_child(multiplayer_manager)
+	
+	##TODO LATER: so it turns out the C# stack trick doesn't actually show us what led up to the assert. scrapping it for now
+	#_stack_trace_helper=preload("res://helpers/assert/stack_trace_helper.tscn").instantiate()
+	#add_child(_stack_trace_helper)
+
+func get_stack_trace()->String:
+	#if(!_stack_trace_helper):return "[Stack trace unavailable]"
+	#return _stack_trace_helper.GetStackTrace()
+	var result=""
+	var stack = get_stack()
+	for dict in stack:
+		result+="- "
+		var key_count=0
+		for key in dict:
+			key_count+=1
+			var val = dict[key]
+			if(key_count>1):
+				result=result+", "
+			result = result + str(key, ": ", val)
+		result+="\n"
+	
+	return result
+	
 	
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -60,7 +93,7 @@ func get_all_files_in_directory(path: String) -> Array[String]:
 			file_name = dir.get_next()
 		dir.list_dir_end()
 	else:
-		assert(false,"Could not open directory: " + path)
+		AssertHelper.Assert(false,"Could not open directory: " + path)
 	return files
 #
 #func event_position_to_card_tray_position(event_position:Vector2):

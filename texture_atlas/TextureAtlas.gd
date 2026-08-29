@@ -10,7 +10,7 @@ func load_file(path):
 	var reader = ZIPReader.new()
 	var err = reader.open(install_location)
 	if err != OK:
-		assert(false,"Failed to open desktop-1.0.jar")
+		AssertHelper.Assert(false,"Failed to open desktop-1.0.jar")
 		return
 	var base_dir = path.get_base_dir()
 	var filetext = reader.read_file(path).get_string_from_utf8()
@@ -47,7 +47,7 @@ func load_file(path):
 	reader.close()
 
 func get_rect2(key)->Rect2:
-	assert(data.has(key),"Tried to get Rect2 of nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to get Rect2 of nonexistent key "+key+" from atlas "+str(self))
 	var x=data.get(key).get(XY).x
 	var y=data.get(key).get(XY).y
 	var wid=data.get(key).get(SIZE).x
@@ -55,21 +55,21 @@ func get_rect2(key)->Rect2:
 	return Rect2(x,y,wid,hgt)
 
 func get_image(key)->Image:
-	assert(data.has(key),"Tried to get Image of nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to get Image of nonexistent key "+key+" from atlas "+str(self))
 	var filename=data.get(key).get(FILE)
 	return files.get(filename)
 
 func get_texture(key)->Image:
-	assert(data.has(key),"Tried to get Image of nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to get Image of nonexistent key "+key+" from atlas "+str(self))
 	var filename=data.get(key).get(FILE)
 	return textures.get(filename)	
 
 func get_rotate(key)->bool:
-	assert(data.has(key),"Tried to get rotate of nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to get rotate of nonexistent key "+key+" from atlas "+str(self))
 	return (data.get(key).get(ROTATE)=="true")
 		
 func draw_to_image(key,dest_image,dest_offset,scale=Vector2(1.0,1.0)):
-	assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
 	var x=data.get(key).get(XY).x
 	var y=data.get(key).get(XY).y
 	var wid=data.get(key).get(SIZE).x
@@ -89,13 +89,13 @@ func draw_to_image(key,dest_image,dest_offset,scale=Vector2(1.0,1.0)):
 
 func draw_to_image_centered(key,dest_image,dest_offset,scale=Vector2(1.0,1.0)):
 	#TO DO LATER: negative scale results in incorrect position
-	assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
 	var wid=data.get(key).get(SIZE).x*scale.x
 	var hgt=data.get(key).get(SIZE).y*scale.y
 	draw_to_image(key,dest_image,Vector2(dest_offset.x-wid/2,dest_offset.y-hgt/2),scale)
 
 func draw_to_canvas(key,dest_canvas:CanvasItem,dest_xy:Vector2,scale=Vector2(1.0,1.0),color=Color.WHITE):	
-	assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
 	var x=data.get(key).get(XY).x
 	var y=data.get(key).get(XY).y
 	var wid=data.get(key).get(SIZE).x
@@ -111,14 +111,14 @@ func draw_to_canvas(key,dest_canvas:CanvasItem,dest_xy:Vector2,scale=Vector2(1.0
 
 func draw_to_canvas_centered(key,dest_canvas:CanvasItem,dest_xy:Vector2,scale=Vector2(1.0,1.0),color=Color.WHITE):
 	#TO DO LATER: negative scale results in incorrect position
-	assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
+	AssertHelper.Assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
 	var wid=data.get(key).get(SIZE).x*scale.x
 	var hgt=data.get(key).get(SIZE).y*scale.y
 	draw_to_canvas(key,dest_canvas,Vector2(dest_xy.x-wid/2,dest_xy.y-hgt/2),scale,color)
 
 
 #func draw_to_text(key,dest_textbox:RichTextLabel):
-	#assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
+	#AssertHelper.Assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
 	#var x=data.get(key).get(XY).x
 	#var y=data.get(key).get(XY).y
 	#var wid=data.get(key).get(SIZE).x
@@ -128,7 +128,7 @@ func draw_to_canvas_centered(key,dest_canvas:CanvasItem,dest_xy:Vector2,scale=Ve
 	#dest_textbox.add_image(src,0,0,Color.WHITE,5,Rect2(x,y,wid,hgt),"testkey")
 	
 #func get_bbcode_tags(key):
-	#assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
+	#AssertHelper.Assert(data.has(key),"Tried to draw nonexistent key "+key+" from atlas "+str(self))
 	#var x=data.get(key).get(XY).x
 	#var y=data.get(key).get(XY).y
 	#var wid=data.get(key).get(SIZE).x

@@ -34,7 +34,7 @@ func _init():
 
 
 static func create_tag(key:String,card:AbstractCard,value,format)->CardTag:
-	assert(Globals.card_text_helper.tags.has(key.to_lower()),"Nonexistent card tag key: "+key)
+	AssertHelper.Assert(Globals.card_text_helper.tags.has(key.to_lower()),"Nonexistent card tag key: "+key)
 	var tag = Globals.card_text_helper.tags[key.to_lower()].new()
 	tag.setup(key,card,value,format)
 	return tag

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://s2lb03c7lxmk"]
+
+[ext_resource type="Texture2D" uid="uid://bxayg5imgp3xy" path="res://UI art/assertion failed.png" id="1_epxxs"]
+[ext_resource type="Script" uid="uid://dtbd17x4nefwc" path="res://helpers/assert/assertion_failed_screen.gd" id="1_yaj08"]
+
+[node name="UNUSEDAlternateAssertionFailedScreen" type="Node2D" unique_id=1122023180]
+script = ExtResource("1_yaj08")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=264897917]
+
+[node name="MerchantRugGraphicGoesHere" type="Sprite2D" parent="Node2D" unique_id=1795987551]
+centered = false
+
+[node name="AssertionFailedCard" type="Sprite2D" parent="Node2D" unique_id=229188825]
+position = Vector2(1545, 781)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_epxxs")

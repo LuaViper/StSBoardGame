@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://12601l4yjinu"]
 
 [ext_resource type="Script" uid="uid://bay4x1bpcvgc3" path="res://in_game_ui.gd" id="1_onc8m"]
-[ext_resource type="PackedScene" uid="uid://cnyl82k48j46s" path="res://actions/ui/action_manager_2d.tscn" id="2_onc8m"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_onc8m"]
 
@@ -51,14 +50,6 @@ offset_bottom = 86.0
 text = "UI
 "
 
-[node name="ActionManager2D" parent="." unique_id=850850888 instance=ExtResource("2_onc8m")]
-visible = false
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -400.0
-offset_bottom = 0.0
-grow_vertical = 0
+[node name="ActionManager2D goes here" type="Node" parent="." unique_id=2142880106]
 
 [connection signal="pressed" from="UITestButton" to="." method="_on_ui_test_button_pressed"]

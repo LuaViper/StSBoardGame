@@ -7,7 +7,7 @@
 class_name Action2DSingle extends AbstractGameAction2D
 
 static func create_node(action):
-	assert(action,"Action2DSingle's action is null")
+	AssertHelper.Assert(action,"Action2DSingle's action is null")
 	var node = preload("res://actions/ui/action_2d_single.tscn").instantiate()
 	node.action=action
 	return node

@@ -58,7 +58,8 @@ func _ready():
 	Globals.main = main
 	Globals.camera_pivot = %CameraPivot
 	Globals.player_perspective_camera = %PlayerPerspectiveCamera3D
-	Globals.card_tray = %CardTray
+	Globals.card_tray = preload("res://card_tray.tscn").instantiate().with_data(Globals.dungeon.test_player)
+	%PlayerPerspectiveCamera3D.add_child(Globals.card_tray)
 	Card3D.initialize_card_texture()
 
 func _on_window_size_changed():
@@ -109,13 +110,13 @@ func _on_card_3d_test_button_pressed() -> void:
 
 
 func _on_draw_pile_test_button_pressed() -> void:
-	var draw_pile = Globals.sandbox_player.draw_pile
+	var draw_pile = Globals.dungeon.test_player.draw_pile
 	if(draw_pile.is_empty()):
 		%CardPile.temp_setup()
 	else:
-		draw_pile.back()._set_location(Globals.sandbox_player.hand)
+		draw_pile.back()._set_location(Globals.dungeon.test_player.hand)
 	
-		
+	
 	
 	pass # Replace with function body.
 
@@ -137,3 +138,11 @@ func _on_cursor_test_button_pressed() -> void:
 
 
 	
+
+
+func _on_host_button_pressed() -> void:
+	%MultiplayerHelper.start_server()
+
+
+func _on_client_button_pressed() -> void:
+	%MultiplayerHelper.start_client()

@@ -1,8 +1,6 @@
 
 # SAVE A BACKUP BEFORE EDITING ANYTHING; PROCEDURALLY-INSTANCED GODOT CONTROLS ARE OBNOXIOUS
 
-
-
 extends Panel
 
 const ABSTRACTGAMEACTION_CLASS=preload("res://actions/abstract_game_action.gd")

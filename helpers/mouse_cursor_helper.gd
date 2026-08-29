@@ -50,7 +50,7 @@ static func load_cursors():
 	var reader = ZIPReader.new()
 	var err = reader.open(install_location)
 	if err != OK:
-		assert(false,"Failed to open desktop-1.0.jar")
+		AssertHelper.Assert(false,"Failed to open desktop-1.0.jar")
 		return
 	#TO DO: check read_file result isn't null
 	mouse_cursor_image_base.load_png_from_buffer(reader.read_file("images/ui/cursors/gold2.png"))

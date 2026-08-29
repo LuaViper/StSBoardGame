@@ -1,3 +1,6 @@
+
+# Currently unused. Line 18 will crash as actions no longer have a "children" object by default
+
 class_name AbstractGameAction2D extends Control
 
 var action:AbstractGameAction
@@ -8,7 +11,7 @@ var folded:bool = false
 
 const OWN_CLASS = preload("res://actions/ui/abstract_game_action_2d.tscn")
 static func create_node(action):
-	assert(action,"AbstractAction2D's action is null")	
+	AssertHelper.Assert(action,"AbstractAction2D's action is null")	
 	if(!action):
 		action=AbstractGameAction.new("placeholder")
 	var node

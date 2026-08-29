@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cu5wllqoogum6" path="res://cards/rendering/unused/UNUSED_card_glow_particles_collection.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://38jw2h0s8dwn" path="res://helpers/mouse_cursor_helper.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://12601l4yjinu" path="res://in_game_ui.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://c741ahceko0ik" path="res://helpers/MultiplayerHelper.tscn" id="11_efxa6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(60, 2, 60)
@@ -57,7 +58,8 @@ transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1.0000001, 0, 1.0000001, -4
 
 [node name="CardTray" parent="CameraPivot/PlayerPerspectiveCamera3D" unique_id=234465041 instance=ExtResource("7_272bh")]
 unique_name_in_owner = true
-transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, -0.25, 0, 0.25, -1.0927847e-08, 0, 0, -1.75)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
 
 [node name="Button" type="Button" parent="." unique_id=1813616850]
 unique_name_in_owner = true
@@ -148,6 +150,24 @@ offset_bottom = 296.0
 text = "Load (Particle Glow)
 "
 
+[node name="HostButton" type="Button" parent="." unique_id=254120275]
+visible = false
+offset_left = 32.0
+offset_top = 356.0
+offset_right = 134.0
+offset_bottom = 397.0
+text = "Host
+"
+
+[node name="ClientButton" type="Button" parent="." unique_id=1461163976]
+visible = false
+offset_left = 33.0
+offset_top = 410.0
+offset_right = 135.0
+offset_bottom = 451.0
+text = "Client
+"
+
 [node name="EncounterGrid" parent="." unique_id=1132406942 instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.076, 0, 16.101)
 
@@ -174,6 +194,17 @@ offset_top = 22.0
 offset_right = 187.0
 offset_bottom = 185.0
 
+[node name="MultiplayerHelper" parent="." unique_id=53939885 instance=ExtResource("11_efxa6")]
+unique_name_in_owner = true
+
+[node name="MultiplayerDebugLabel" type="Label" parent="." unique_id=1495164135]
+unique_name_in_owner = true
+visible = false
+offset_left = 15.0
+offset_top = 182.0
+offset_right = 989.0
+offset_bottom = 1048.0
+
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
 [connection signal="pressed" from="HashButton" to="." method="_on_hash_test_button_pressed"]
 [connection signal="pressed" from="Card3DTestButton" to="." method="_on_card_3d_test_button_pressed"]
@@ -181,3 +212,5 @@ offset_bottom = 185.0
 [connection signal="pressed" from="DrawPileTestButton" to="." method="_on_draw_pile_test_button_pressed"]
 [connection signal="pressed" from="CursorTestButton" to="." method="_on_cursor_test_button_pressed"]
 [connection signal="pressed" from="GlowTestButton" to="." method="_on_glow_test_button_pressed"]
+[connection signal="pressed" from="HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="ClientButton" to="." method="_on_client_button_pressed"]

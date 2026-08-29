@@ -20,3 +20,10 @@ func has(card:AbstractCard):
 
 func erase(card:AbstractCard)->void:
 	_cards.erase(card)
+
+func filter(method:Callable):
+	return _cards.filter(method)
+	
+func filter_and_replace(method:Callable):
+	_cards = _cards.filter(method)
+	return _cards

@@ -1,4 +1,4 @@
-class_name RedLouse extends AbstractCharacter
+class_name GreenLouse extends AbstractCharacter
 
 func load_character(node):
 	node.load_character("images/monsters/theBottom/louseGreen/skeleton.atlas", 

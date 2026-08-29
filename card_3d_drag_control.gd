@@ -97,7 +97,10 @@ func update_position_if_dragged(event):
 		if(event is InputEventMouseMotion || event is InputEventMouseButton):		
 			var tray_collision = get_mouse_intersect(event.position)
 			if(tray_collision):
-				var local_position = Globals.card_tray.to_local(tray_collision.position)
+				#REMINDER: object is a child of CardTray.%CardPlaceholders
+				#var card_tray_area = Globals.card_tray.get_node("%StaticBody3D")
+				var card_tray_area = Globals.card_tray.get_node("%CardPlaceholders")
+				var local_position = card_tray_area.to_local(tray_collision.position)
 				self.position=local_position
 				self.position.y=card_tray.get_front_of_tray_for_dragged_card()
 			if(card_tray.card_pickup_y!=null):
@@ -129,7 +132,7 @@ func release_card(intend_to_play):
 	self.dragged=false
 	self.selected=false
 	if(self.is_hovering_drop_zone && intend_to_play):
-		assert(card_tray,"Card3DDragControl tried to play a card but there's no CardTray associated with it!")
+		AssertHelper.Assert(card_tray,"Card3DDragControl tried to play a card but there's no CardTray associated with it!")
 		card_tray.queue_card(self)
 
 		

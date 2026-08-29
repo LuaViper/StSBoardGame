@@ -1,39 +1,42 @@
+#TODO: @abstract prefix was introduced in 4.5, use it
+
 class_name AbstractGameAction
 
-#TODO: children is deprecated but action2D still relies on it.
-#	rewrite to children() function
-var children
+static var next_guid = 0
+var guid
 
+var human_owner:AbstractHuman
+var player_owner:AbstractPlayer
 var description:String
-var show_while_folded:bool = false
 
-var parent_action
 var sub_actions
-var triggered_actions
-var cleanup_actions
 
 var decisions
 
 var _is_done:bool=false
 
-func _init(description:String=""):
-	self.description = description
+func _init():
+	self.guid = next_guid; next_guid+=1
 
 func _to_string()->String:
 	return description
 	
 func is_done()->bool:
 	return _is_done
-
-func is_all_done()->bool:
-	return is_done() && are_subactions_done(sub_actions) && are_subactions_done(triggered_actions) && are_subactions_done(cleanup_actions)
 	
-func are_subactions_done(list)->bool:
-	if(!list): return true
-	for action in list:
-		if(!action.is_done()):
-			return false
-	return true
+func is_blocking()->bool:
+	return false
+	
+func mark_as_done()->void:
+	_is_done = true
 
 func do():
-	pass
+	AssertHelper.Assert(false,"Tried to run virtual function do() on base AbstractGameAction instead of a child class")
+	
+# Semi-private function. Only for use by GameActionManager to step through nested actions. This probably needs a rethink.
+func current_action_search()->AbstractGameAction:
+	if(self.is_done()):
+		return null
+	if(self.owner.get_current_human_decision()):
+		return null
+	return self

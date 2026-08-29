@@ -18,7 +18,7 @@ func temp_add_card(cardname):
 	#await get_tree().root.ready
 	
 	var card = Globals.card_library.card_list[cardname].make_copy()
-	card.owner = Globals.sandbox_player
+	card.owner = Globals.dungeon.test_player
 	card._set_location(card.owner.draw_pile)
 	
 	var c2rvp:Card2DRenderingViewport=viewport.instantiate()

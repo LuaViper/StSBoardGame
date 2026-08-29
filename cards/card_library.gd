@@ -1,6 +1,6 @@
 class_name CardLibrary
 
-var card_list:Dictionary={}
+var card_list:Dictionary[String,AbstractCard]={}
 
 func _init():
 	# ideally we don't have an individual file in the library folder for every card
@@ -10,12 +10,10 @@ func _init():
 	for line in json:
 		var id=line.id
 		var path = "res://cards/library/"+id.to_lower()+".gd"
-		if(id=="BGEchoForm"):
-			var bp=0
 		if(FileAccess.file_exists(path)):
-			card_list[id]=load(path).new().setup(line)
+			card_list[id]=load(path).new(line)
 		else:
-			card_list[id]=AbstractCard.new().setup(line)
+			card_list[id]=AbstractCard.new(line)
 	
 	#for id in card_list:		
 		#var card:Dictionary = card_list[id]
@@ -32,3 +30,11 @@ func _init():
 					##print(path," exists");
 				#else:
 					#print("Tag not found: ",params[0])
+					
+func filter(method:Callable):
+	var result=[]
+	for key in card_list:
+		var value=card_list[key]
+		if(method.call(value)):
+			result.append(value)
+	return result

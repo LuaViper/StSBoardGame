@@ -56,7 +56,7 @@ func attach_2d_card_viewport(viewport:Card2DRenderingViewport):
 
 	var material
 	#Card front
-	material = StandardMaterial3D.new()		
+	material = StandardMaterial3D.new()
 	##never use ALPHA -- cards will overlap in hand to obscure energy cost
 	#material.set_transparency(StandardMaterial3D.TRANSPARENCY_ALPHA)
 	##TODO: option to choose between SCISSOR and DEPTH_PRE_PASS
@@ -79,7 +79,7 @@ func attach_2d_card_viewport(viewport:Card2DRenderingViewport):
 
 	
 func attach_transparent_effects_viewport(viewport:TransparentEffectsRenderingViewport):		
-	assert(self.card,"Call attach_2d_card_viewport first!")
+	AssertHelper.Assert(self.card,"Call attach_2d_card_viewport first!")
 	var tex:ViewportTexture = viewport.get_texture()
 	# (destination)
 	var mesh_instance_node = %TransparentEffects
@@ -126,7 +126,7 @@ func _on_mouse_exited() -> void:
 
 func _process(delta):
 	if(!card): return
-	if(card.location == Globals.sandbox_player.hand):
+	if(card.location == Globals.dungeon.test_player.hand):
 		if(!drag_control):
 			self.card_tray=Globals.card_tray
 			set_drag_control(card_tray.create_drag_control())
@@ -162,10 +162,18 @@ func _physics_process(_delta):
 	if(card_location != card.location):
 		card_location = card.location
 		reparent(Globals.main,true)
+	
+	if(not card.location):
+		# we should only be here if we're testing one of the older card display functions.
+		AssertHelper.Assert(false,"Card does not have a location! (Disable this assert if you're using the old card display test)")
+		# if the assert is disabled, we return harmlessly but we probably crash somewhere if we're actually playing the game
+		# TODO LATER: replace entire thing with one assert, after we write a new card display test (e.g. compendium)
+		return
+		
 	if(card.location.has_method("_physics_process_position_card")):
 		card.location._physics_process_position_card(_delta,card);
 		
-	if(card.location == Globals.sandbox_player.hand):
+	if(card.location == Globals.dungeon.test_player.hand):
 		if(drag_control):
 			var lerp_speed=0.03
 			if(drag_control.hovered): lerp_speed=0.1

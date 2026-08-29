@@ -3,13 +3,11 @@ class_name AbstractCard
 var data={}
 var tags={}
 
-static var next_guid = 0
 
-#
-
-var guid
+static var next_id = 0
+var id
 # Internal_name is used for multiplayer comms.
-# 	It's redundant with guid but helps us check for desync.
+# 	It's redundant with id but helps us check for desync.
 var internal_name
 
 var location:CardGroup=null		#refers to hand, draw pile, discard pile, powers, reward pile, etc
@@ -23,19 +21,20 @@ var flash_list=[]
 
 var energy_cost
 
-func setup(data_:Dictionary):
+func _init(data_:Dictionary):
 	self.data=data_
-	#TODO LATER: this breaks if next_guid rolls over max int
-	self.guid = next_guid; next_guid+=1
+	#TODO LATER: this breaks if next_id rolls over max int
+	self.id = next_id; next_id+=1
 	self.internal_name = self.data.id
 	#print("_init ",data.id)
 	if(data.has("quickimplementation")):
 		load_quick_implementation()
+	Globals.dungeon.register_card(self)
 	#print(get_text())
-	return self
+
 
 func make_copy():
-	return AbstractCard.new().setup(self.data)
+	return AbstractCard.new(self.data)
 
 func load_quick_implementation():
 	var taglist = data.quickimplementation.split(";")
@@ -131,7 +130,7 @@ func _to_string()->String:
 func _set_location(location):
 	var prev_location=self.location
 	if(prev_location):
-		assert(prev_location.has(self),"Card was moved from one location to another, but the previous location had no record of this card")
+		AssertHelper.Assert(prev_location.has(self),"Card was moved from one location to another, but the previous location had no record of this card")
 		prev_location.erase(self)
 	#TODO: if card has a card3D, and card3D has a drag_control, remove the drag control
 	self.location = location
@@ -142,6 +141,10 @@ func _set_location(location):
 
 func move_to_hand():
 	_set_location(owner.hand)
+
+func move_to_limbo():
+	_set_location(owner.limbo)
+	
 
 func move_to_discard(sly=false):
 	if(sly):

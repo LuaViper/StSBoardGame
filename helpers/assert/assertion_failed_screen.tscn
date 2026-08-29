@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://rq672njmcd2x"]
+
+[ext_resource type="Texture2D" uid="uid://bxayg5imgp3xy" path="res://UI art/assertion failed.png" id="1_epxxs"]
+[ext_resource type="Script" uid="uid://dtbd17x4nefwc" path="res://helpers/assert/assertion_failed_screen.gd" id="1_yaj08"]
+[ext_resource type="Script" uid="uid://biiy1dpsdfe6j" path="res://helpers/assert/copy_to_clipboard_button.gd" id="2_yaj08"]
+
+[sub_resource type="Gradient" id="Gradient_7077u"]
+colors = PackedColorArray(0, 0, 0.2509804, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eceul"]
+gradient = SubResource("Gradient_7077u")
+fill_from = Vector2(0, 0.3931624)
+fill_to = Vector2(0, 1)
+
+[node name="AssertionFailedScreen" type="Control" unique_id=34322753]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yaj08")
+
+[node name="BSODGradient" type="TextureRect" parent="." unique_id=977481839]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_eceul")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=683523956]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 467.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=792270692]
+layout_mode = 2
+
+[node name="AssertionFailedImage" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1580067454]
+layout_mode = 2
+texture = ExtResource("1_epxxs")
+stretch_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1674213372]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeaderLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1127935026]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Good news: We caught an error in the game state before the game could crash.
+Bad news: The game state still has an error in it, so if the game continues from this point, it will almost certainly crash anyway.
+We're really sorry that Early Access happened to you while you were in the middle of a game. If you are still interested in playing, and would like to help us prevent this from happening again, please send the following error text to the developers:"
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=511614994]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="CopyToClipboardButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=758973128]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "(CLICK HERE TO COPY TO CLIPBOARD)"
+script = ExtResource("2_yaj08")
+
+[node name="ErrorMessageLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=976504435]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Assertion Failed: [placeholder]
+Stack Trace: [placeholder]"
+fit_content = true
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/CopyToClipboardButton" to="MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/CopyToClipboardButton" method="_on_pressed"]

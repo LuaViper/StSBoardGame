@@ -24,7 +24,7 @@ var controlled_scroll_size = 40
 var saved_owner
 
 static func create_node(action):
-	assert(action,"Action2DBlock's action is null")
+	AssertHelper.Assert(action,"Action2DBlock's action is null")
 	var node = preload("res://actions/ui/action_2d_block.tscn").instantiate()
 	node.action=action
 	return node

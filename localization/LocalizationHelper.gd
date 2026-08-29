@@ -8,7 +8,7 @@ func load_file(path):
 	var reader = ZIPReader.new()
 	var err = reader.open(install_location)
 	if err != OK:
-		assert(false,"Failed to open desktop-1.0.jar")
+		AssertHelper.Assert(false,"Failed to open desktop-1.0.jar")
 		return
 	var base_dir = path.get_base_dir()
 	var filetext = reader.read_file(path).get_string_from_utf8()

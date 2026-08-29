@@ -6,20 +6,27 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_476pf"]
 size = Vector3(19.2, 0.1, 10.8)
 
-[node name="CardTray" type="StaticBody3D" unique_id=519670539]
+[node name="CardTray" type="Node3D" unique_id=604775111]
+script = ExtResource("1_eoevj")
+
+[node name="Transform" type="Node3D" parent="." unique_id=92540781]
+unique_name_in_owner = true
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, -0.25, 0, 0.25, -1.0927847e-08, 0, 0, -1.75)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Transform" unique_id=519670539]
+unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 0
 input_ray_pickable = false
-script = ExtResource("1_eoevj")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=71779308]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transform/StaticBody3D" unique_id=71779308]
 shape = SubResource("BoxShape3D_476pf")
 
-[node name="CardPositionExamples" type="Node3D" parent="." unique_id=1071398925]
+[node name="CardPositionExamples" type="Node3D" parent="Transform/StaticBody3D" unique_id=1071398925]
 visible = false
 
-[node name="HoveredCard" parent="CardPositionExamples" unique_id=1517982316 instance=ExtResource("1_rm3o0")]
+[node name="HoveredCard" parent="Transform/StaticBody3D/CardPositionExamples" unique_id=1517982316 instance=ExtResource("1_rm3o0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.424)
 
-[node name="CardPlaceholders" type="Node3D" parent="." unique_id=1446774441]
+[node name="CardPlaceholders" type="Node3D" parent="Transform/StaticBody3D" unique_id=1446774441]
 unique_name_in_owner = true

@@ -20,7 +20,7 @@ func load_top_bar():
 	var reader = ZIPReader.new()
 	var err = reader.open(install_location)
 	if err != OK:
-		assert(false,"Failed to open desktop-1.0.jar")
+		AssertHelper.Assert(false,"Failed to open desktop-1.0.jar")
 		return
 	#TO DO: check read_file result isn't null
 	top_bar_image.load_png_from_buffer(reader.read_file("images/ui/topPanel/bar.png"))

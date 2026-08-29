@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0j00juowingy"]
 
-[ext_resource type="PackedScene" uid="uid://idgnwwx64q64" path="res://card.glb" id="1_08ibv"]
+[ext_resource type="PackedScene" uid="uid://idgnwwx64q64" path="res://blender_models/card.glb" id="1_08ibv"]
 [ext_resource type="Script" uid="uid://b5tduvdnrsovr" path="res://cards/rendering/card_3d.gd" id="1_m068u"]
 [ext_resource type="PackedScene" uid="uid://cu5wllqoogum6" path="res://cards/rendering/unused/UNUSED_card_glow_particles_collection.tscn" id="3_v2fic"]
 

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c741ahceko0ik"]
+
+[ext_resource type="Script" uid="uid://c70ry0ikj5kft" path="res://helpers/multiplayer_helper.gd" id="1_ub8l0"]
+
+[node name="MultiplayerHelper" type="Node" unique_id=53939885]
+script = ExtResource("1_ub8l0")

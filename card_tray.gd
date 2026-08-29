@@ -1,4 +1,4 @@
-class_name CardTray extends StaticBody3D
+class_name CardTray extends Node3D
 
 #TO DO LATER: Card3D.MousePickingCollision's shape size is only approximate -- find exact size if possible
 #TO DO LATER: consider searching "godot position a flat plane so the edges align with the viewport"
@@ -8,10 +8,11 @@ class_name CardTray extends StaticBody3D
 #	Rack is rotated 90 degrees on camera attachment (in addition to scaling down to 0.25x).
 
 
+# in couch co-op, each tray may have a different human
+var human:AbstractHuman
 #TODO: in a one-player-controls-multiple-characters game, or maybe even in couch co-op,
 # we may want to have a single tray control all characters
 var player:AbstractPlayer
-var card_control = preload("res://card_3d_drag_control.tscn")
 
 const IMG_WIDTH_S = 300.0 * 0.7
 const CARD_POSITION_Y_SCALE = 0.7
@@ -32,8 +33,11 @@ var in_single_target_mode = false
 # queued_cards list is for cards that have been dropped in the play zone
 var queued_cards = []
 
-
-func _init(player = Globals.sandbox_player):
+func with_data(player:AbstractPlayer)->CardTray:
+	self.player=player
+	return self
+	
+func _init():
 	
 	#TODO LATER: the coordinates used by vanilla CardGroup are completely wrong
 	#				in the Y direction, probably due to different rotation pivots.
@@ -139,14 +143,14 @@ func _init(player = Globals.sandbox_player):
 			list[i].x *= PIXEL_SCALE * IMG_WIDTH_S
 			list[i].y *= PIXEL_SCALE
 
-func _ready():
-	if(!player): player=Globals.sandbox_player
+#func _ready():
+	#if(!player): player=Globals.dungeon.test_player
 
 func _process(delta):	
 	var placeholders = %CardPlaceholders.get_children()
 	#print(delta," ",TEMP_HAND_SIZE)
 	#for i in range(placeholders.size(),TEMP_HAND_SIZE):
-		#var new_placeholder = card_control.instantiate()
+		#var new_placeholder = preload("res://card_3d_drag_control.tscn").instantiate()
 		#%CardPlaceholders.add_child(new_placeholder)
 		#new_placeholder.scale = Vector3(0.7,0.7,0.7)
 
@@ -242,7 +246,7 @@ func set_placeholder_position_by_index(drag_control,index=null):
 	#print(index," out of ",hand_size,": ",index*0.03)
 	
 func create_drag_control():
-	var new_placeholder = card_control.instantiate()
+	var new_placeholder = preload("res://card_3d_drag_control.tscn").instantiate()
 	%CardPlaceholders.add_child(new_placeholder)	
 	#the following line adds the card to the left side of hand instead of right side	
 	#TO DO LATER: only during initial draw while draw pile is on the left side of screen
@@ -280,7 +284,7 @@ func get_z_for_queued_card_index(index):
 
 func get_front_of_tray_for_queued_card(card_control):
 	var index = queued_cards.find(card_control)
-	assert(index!=-1,"Tried to z-position queued card_control "+card_control.to_string()+", but it's not in the queued cards list")
+	AssertHelper.Assert(index!=-1,"Tried to z-position queued card_control "+card_control.to_string()+", but it's not in the queued cards list")
 	var z = get_z_for_queued_card_index(index)
 	return z
 	
@@ -310,5 +314,5 @@ func get_center_of_screen_for_played_card():
 func queue_card(card_control):	
 	card_control.queued=true
 	queued_cards.append(card_control)
-	var play = CardPlay.new(self.player,card_control.card3d.card)
+	var play = CardPlay.new(self.player,card_control.card3d.card).as_multiplayer("N/A",self.human,self.player)
 	play.send_to_host()
