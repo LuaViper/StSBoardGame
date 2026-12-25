@@ -189,7 +189,7 @@ func _process(delta):
 		
 	var _PH = delta
 	
-	#TODO: move this to a PlayerActionManager. potions take priority over queued cards, for example.
+	#TODO: move this to a PlayerActionHelper. potions take priority over queued cards, for example.
 
 	
 	#TODO: this cannot_be_played check might not be necessary if CardPlay is also checking

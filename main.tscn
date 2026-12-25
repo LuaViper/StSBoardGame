@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bf8l6lubtgrvw" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://cdeis5qtli4a0" path="res://button.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c2n4ilc4ihgpf" path="res://gameplay/GameplayLoop.tscn" id="2_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bm6cx8xk854qj" path="res://SkeletonReaderTest.tscn" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://b0j00juowingy" path="res://cards/rendering/card_3d.tscn" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://vn4mn4kba585" path="res://layout/encounter_grid.tscn" id="6_7mycd"]
@@ -30,6 +31,9 @@ size = Vector2(100, 100)
 
 [node name="Main" type="Node3D" unique_id=193767058]
 script = ExtResource("1_1bvp3")
+
+[node name="GameplayLoop" parent="." unique_id=1098245032 instance=ExtResource("2_dg77c")]
+unique_name_in_owner = true
 
 [node name="InGameUI" parent="." unique_id=2130898606 instance=ExtResource("10_4c57u")]
 visible = false

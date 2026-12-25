@@ -1,5 +1,9 @@
 class_name AbstractDungeon
 
+var ruleset:Ruleset
+var action_manager := ActionManager.new()
+var token_manager := PhysicalTokenManager.new()
+
 var players = {}
 
 # Contains all physical and imagined cards by ID.
@@ -11,9 +15,11 @@ var cards = {}
 var test_player
 
 func _init():
+	ruleset = Ruleset.new()
 	test_player = SandboxPlayer.new()
 	test_player.id = 0
 	players[test_player.id] = test_player
+	
 
 func register_card(card:AbstractCard):
 	cards[card.id]=card

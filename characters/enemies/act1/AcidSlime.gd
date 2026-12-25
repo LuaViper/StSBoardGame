@@ -1,4 +1,4 @@
-class_name AcidSlime extends AbstractCharacter
+class_name AcidSlime extends AbstractCreature
 
 func load_character(node):
 	node.load_character("images/monsters/theBottom/slimeM/skeleton.atlas", 

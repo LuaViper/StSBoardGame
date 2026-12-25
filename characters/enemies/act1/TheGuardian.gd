@@ -1,4 +1,4 @@
-class_name TheGuardian extends AbstractCharacter
+class_name TheGuardian extends AbstractCreature
 
 
 func load_character(node):

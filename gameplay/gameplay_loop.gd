@@ -1,8 +1,5 @@
-class_name GameplayLoop
+class_name GameplayLoop extends Node
 
-func update()->void:
-	print("!!")
-	Globals.game_action_manager.update()
-	# PlayerActionManager will return immediately if GameActionManager isn't empty
-	Globals.player_action_manager.update()
+func _process(delta)->void:
+	Globals.dungeon.action_manager.update()
 	

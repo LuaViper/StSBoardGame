@@ -15,13 +15,11 @@ var _stack_trace_helper
 var card_text_helper:CardTextHelper
 var card_library:CardLibrary
 
-var gameplay_loop:GameplayLoop = GameplayLoop.new()
-var game_action_manager:GameActionManager = GameActionManager.new()
-var player_action_manager:PlayerActionManager = PlayerActionManager.new()
+var dungeon:AbstractDungeon
+var gameplay_loop:GameplayLoop
+var player_action_helper:PlayerActionHelper = PlayerActionHelper.new()
 
 var multiplayer_manager:MultiplayerManager
-
-var dungeon:AbstractDungeon
 
 var humans = {}
 var players = {}
@@ -41,8 +39,7 @@ func _ready():
 	
 	#must setup card_text_helper before card_library
 	card_text_helper=CardTextHelper.new()
-	card_library=CardLibrary.new()	
-	gameplay_loop=GameplayLoop.new()
+	card_library=CardLibrary.new()		
 	
 	multiplayer_manager=preload("res://actions/multiplayer_manager.tscn").instantiate()
 	# multiplayer_manager.multiplayer will be null until manager is added to the scene tree

@@ -1,0 +1,140 @@
+{
+	"RULE_TITLE_EXPANSIONMIX":{
+		"NAME": "Game Mix",
+		"DESCRIPTION": "Determines whether to use the original Board Game, the Downfall expansion, or a mix of the two."
+	},
+	"RULE_EXPANSIONMIX_VANILLA":{
+		"NAME": "Vanilla",
+		"DESCRIPTION": "Play with only the original Board Game characters, events, and bosses.",
+		"TYPE": "RAW"
+	},
+	"RULE_EXPANSIONMIX_DOWNFALL":{
+		"NAME": "Downfall",
+		"DESCRIPTION": "Play with the Downfall expansion.",
+		"TYPE": "RAW"
+	},
+	"RULE_EXPANSIONMIX_ALL":{
+		"NAME": "Both",
+		"DESCRIPTION": "Play with the Downfall expansion active, with all characters from the base game and expansion.",
+		"TYPE": "RAW"
+	},
+	
+	"RULE_TITLE_BOSSMIX":{
+		"NAME": "Boss Mix",
+		"DESCRIPTION": "When \"Game Mix\" is set to \"Both\", determines what happens if the Act Boss would be one of the player characters.",
+		"TYPE": "RAW"
+	},
+	"RULE_BOSSMIX_IGNORE":{
+		"NAME": "Ignore",
+		"DESCRIPTION": "You may run into yourself as an enemy boss.",
+		"TYPE": "RAW"
+	},
+	"RULE_BOSSMIX_IGNORE":{
+		"NAME": "Auto Reroll",
+		"DESCRIPTION": "If you would run into yourself as an enemy boss, the boss is automatically rerolled at the start of the Act.",
+		"TYPE": "RAW"
+	},
+	"RULE_BOSSMIX_MANUAL":{
+		"NAME": "Manual Reroll",
+		"DESCRIPTION": "If you would run into yourself as an enemy boss, you have the option to reroll at any time.",
+		"TYPE": "RAW"
+	},
+	
+	"RULE_TITLE_XCOSTMODIFICATION":{
+		"NAME": "X-Cost Modification",
+		"DESCRIPTION": "Determines how the cost of X-cost cards can be modified."
+	},
+	"RULE_XCOSTMODIFICATION_FIXED":{
+		"NAME": "Fixed",
+		"DESCRIPTION": "VG-style. X-cost cards always cost \"X\" regardless of other effects.",
+		"TYPE": "N/A"
+	},
+	"RULE_XCOSTMODIFICATION_DYNAMIC":{
+		"NAME": "Dynamic",
+		"DESCRIPTION": "X-cost cards can have their costs changed to values other than \"X\".",
+		"TYPE": "N/A"
+	},	
+	"RULE_TITLE_XCOSTMODIFICATIONEXTRA":{
+		"NAME": "Extra X-Cost Modification",
+		"DESCRIPTION": "If X-Cost Modification is set to \"Dynamic\", determines whether X-Cost cards can be changed by relative amounts (such as \"cost 1 less\")."
+	},
+	"RULE_XCOSTMODIFICATIONEXTRA_ENABLED":{
+		"NAME": "Enabled",
+		"DESCRIPTION": "",
+		"TYPE": "N/A"
+	},
+	"RULE_XCOSTMODIFICATION_DYNAMIC":{
+		"NAME": "Disabled",
+		"DESCRIPTION": "",
+		"TYPE": "N/A"
+	},	
+	"RULE_CHECKBOX_XCOSTFREEPLAY_BG_STYLE":{
+		"DESCRIPTION": "When an X-cost card is automatically \"played for 0 energy\", treat X as the player's current Energy instead of 0.",
+	},
+	#TODO LATER: this format is kinda broken. fix it
+	"RULE_XCOSTCOPY":{
+		"OPTIONS":{
+			{
+				"ORIGINAL": "When copying an X-cost card, X is the energy originally spent on the card"
+				"COPIER": "When copying an X-cost card, X is the energy spent on the effect that copies the card"
+				"VGSTYLE": "When copying an X-cost card, X is the player's current energy"
+				"BGSTYLE": "When copying an X-cost card, X is 0"
+			}
+		}
+	},
+	
+	"RULE_PLAYTWICE":{
+		"OPTIONS":{
+			{
+				"PHYSICAL": "When playing a card twice, the physical card is played twice"
+				"COPY": "When playing a card twice, a second card is created and played first"
+				"SECONDS_INHERIT": "When playing a physical card twice, the second play uses the same volatile status conditions as the original"
+				"COPIES_INHERIT": "When playing a copy, the copy uses the same volatile status conditions as the original"
+			}
+		}
+	},
+	"RULE_VOLATILE_SCOPE":{
+		#TODO: does Chamber count as rememberable area?
+		"RAW": "Volatile status conditions wear off when the card leaves the player's collective Hand/Play zones"
+		"HOUSE": "Volatile status conditions wear off when the front of the card is no longer visible."
+	}
+
+	"RULE_MIRACLE":{
+		#TODO: does Chamber count as rememberable area?
+		"VG": "Miracles are discrete actions, usable only when a card can be played."
+		"FLEX": "Miracles are instant actions, usable even between automatic actions."
+	}
+	
+	"RULE_AVOCADO_SURPRISE":{
+		"RAI": "Shelled Parasite acts last when inflicting Vulnerable on Ascension 7+."
+	}
+		
+	"RULE_TITLE_REACTIONQUEUETYPE":{
+		"NAME": "Reaction Order",
+		"DESCRIPTION": "Determines the order in which reactions are processed."
+		"APNAP": "A last-in-first-out stack is used. Player reactions are placed on the stack underneath monster reactions, so monster reactions will occur first.",
+		"VG Style": "Reactions will be processed in roughly the order they would be in the original video game. This could get arbitrary at times.",
+	},
+	
+	"RULE_BLOCKTOKENBEHAVIOR":{
+		"NAME": "Block Token Behavior",
+		"DESCRIPTION": "Determines how 5-Block tokens are converted to 1-Block tokens during edge case scenarios."
+		"STURDY": "When insufficient 1-Block tokens are available, 5-Block tokens can only be removed if enough damage is dealt in one go."
+		"UNLIMITED": "An unlimited number of 1-Block and 5-Block tokens are available. (Maximum Block still cannot exceed 28 split across all enemies.)"
+		"FLIMSY": "When insufficient 1-Block tokens are available, 5-Block tokens will be removed if even 1 damage is dealt."
+	},
+	"RULE_TANKENEMYBLOCKTYPE":{
+		"NAME": "Use the HP tracker instead of tokens to represent Spheric Guardian's Block. (Block limits will still function as if tokens were used.)",
+	},
+	
+	"RULE_TITLE_TRANSFORMPOTIONSTATUS":{
+		"NAME": "Transform Potion can be used on Dazes and Status Cards. (Curses are explicitly untransformable.)"
+	},
+
+	"RULE_TITLE_DARKEMBRACE_NODRAW":{
+		"NAME": "Dark Embrace + Ethreal + No Draw interaction",
+		"STS1": "No Draw wears off before Ethereal cards trigger Dark Embrace at end of turn."
+		"STS2": "No Draw blocks Dark Embrace from drawing cards at end of turn."
+		"EOTA": "The removal of No Draw is an \"End of turn ability\" and the player determines whether it occurs before or after Ethereal effects."
+	}
+}

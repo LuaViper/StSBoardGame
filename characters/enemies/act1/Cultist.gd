@@ -1,4 +1,4 @@
-class_name Cultist extends AbstractCharacter
+class_name Cultist extends AbstractCreature
 
 func load_character(node):
 	node.load_character("images/monsters/theBottom/cultist/skeleton.atlas", 

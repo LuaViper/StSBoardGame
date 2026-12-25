@@ -1,4 +1,4 @@
-class_name Hexaghost extends AbstractCharacter
+class_name Hexaghost extends AbstractCreature
 
 #TODO: hexaghost needs extra logic for body+orbs
 

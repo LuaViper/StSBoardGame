@@ -1,4 +1,4 @@
-class_name SlimeBoss extends AbstractCharacter
+class_name SlimeBoss extends AbstractCreature
 
 
 func load_character(node):

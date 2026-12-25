@@ -19,7 +19,7 @@ static func create_play_from_args(play_id,human,player,type,args):
 	#if we're here, MultiplayerManager has already checked that human_id is controlling player_id
 	var play:AbstractPlayerAction
 	match type:
-		PlayerActionManager.CARD_PLAY:
+		PlayerActionHelper.CARD_PLAY:
 			play = CardPlay.create_from_args(args)
 		_:
 			if(!AssertHelper.Assert(false,"Couldn't create_play_from_args with given type "+type)):return
@@ -43,10 +43,6 @@ func _send(args):
 	Globals.multiplayer_manager.send_serialized(self.player_owner,self.type,args)
 
 
-func do():
-	#TODO LATER: this space reserved in case we want to
-	# handle something in the UI history panel from here
-	pass
 
 func on_unplayable():
 	# If the play is not obligatory:
@@ -71,6 +67,8 @@ func on_decisions_missing():
 	#	player_owner's queue is stuck until player_owner makes a decision
 	#	(when playing Regulation mode, ALL player queues are stuck)
 	pass
+	
+
 	
 func _to_string():
 	#reminder: GUIDs are only unique within the context of a single player.

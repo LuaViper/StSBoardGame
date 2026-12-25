@@ -1,10 +1,4 @@
-class_name PlayerActionManager
-
-#TODO: rename back to PlayerActionHelper as we're using just the GameActionManager queue
-
-# List of plays received from the multiplayer game host.
-# These are executed one at a time
-var plays = []
+class_name PlayerActionHelper
 
 enum {CARD_PLAY}
 
@@ -21,10 +15,12 @@ static func get_play_id_and_increment():
 	var result = next_play_id
 	next_play_id += 1
 	return result
+	
+	
 
 
 #func update()->void:
-	#if(!Globals.game_action_manager.actions.is_empty()):
+	#if(!Globals.action_manager.actions.is_empty()):
 		#return
 #
 	#

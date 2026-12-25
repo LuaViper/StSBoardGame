@@ -1,8 +1,5 @@
 class_name MultiplayerManager extends Node2D
 
-#TODO NEXT:
-#	client calls send_serialized. 
-
 #TODO: inconsistency in list names across various classes.
 #	is it "play_queue" or "queued_plays" ?
 
@@ -58,7 +55,7 @@ func register_human(seat_number):
 
 # Call from AbstractPlay.send_to_host
 func send_serialized(player,type,args):
-	var play_id = PlayerActionManager.get_play_id_and_increment()
+	var play_id = PlayerActionHelper.get_play_id_and_increment()
 	_send_serialized2.rpc(play_id,player.id,type,args)
 
 # Private func! Call send_serialized instead!
@@ -133,7 +130,7 @@ func receive_from_host(human_id,play_id):
 	
 	# # #AssertHelper.Assert(false,"AssertHelper test (upon calling receive_from_host)")
 	
-	Globals.player_action_manager.plays.append(play)
+	Globals.dungeon.action_manager.add_to_bottom(play)
 
 
 

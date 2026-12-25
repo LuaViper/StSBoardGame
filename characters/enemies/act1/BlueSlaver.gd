@@ -1,4 +1,4 @@
-class_name BlueSlaver extends AbstractCharacter
+class_name BlueSlaver extends AbstractCreature
 
 func load_character(node):
 	node.load_character("images/monsters/theBottom/blueSlaver/skeleton.atlas", 

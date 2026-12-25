@@ -1,21 +1,30 @@
 class_name CardPlay extends AbstractPlayerAction
 
-var type = PlayerActionManager.CARD_PLAY
+var type = PlayerActionHelper.CARD_PLAY
 var player:AbstractPlayer
 var card:AbstractCard
 
-var pay := AbstractGameActionContainer.new()
-var resolve := AbstractGameActionContainer.new()
+# "Pay" phase is folded into "resolve" phase as they share the same reaction group
+#var pay := AbstractGameActionContainer.new()
+# "Choose" phase is currently unused as VG handles target selection before pay phase 
+#var choose := AbstractGameActionContainer.new()
+
+var pay_and_resolve := AbstractGameActionContainer.new()
 var cleanup := AbstractGameActionContainer.new()
 
 static func create_from_args(args):
 	var player=args[0]
-	var card=CardLibraryHelper.get_card_from_id_and_name(args[1],args[2])
+	var card=CardLibraryHelper.get_card_from_id_and_name(args[1],args[2])	
 	return CardPlay.new(player,card)
 
 func _init(player:AbstractPlayer,card:AbstractCard):
 	self.player=player
 	self.card=card
+	pay_and_resolve.add_action(PopulatePayResolveAction.new(self))
+	pay_and_resolve.description=str("[DNT]PayAndResolve ",pay_and_resolve)
+	self.children.append(pay_and_resolve)
+	cleanup.description=str("[DNT]Cleanup ",cleanup)
+	self.children.append(cleanup)
 
 
 
@@ -40,25 +49,7 @@ func send_to_host():
 	#return play
 
 	
-
-func do():
-	# Header: make pre-play decisions
-	# (play can still be cancelled at this point IF not obligatory)
-	# Header: player pays energy
-	# Action: deduct energy
-	# Action: card moves to play limbo
-	# at this point, AbstractCard and GameplayQueueManager should take over
-		# If card is being played multiple times, handle that here
-		#	Create duplicate and move it to front of queue
-		#	Move card decisions over to duplicate (removing original card's decisions)
-		# Header: resolve
-		# (run card.play())
-		# Header: triggered abilities
-		# (action queue continues)
-		# Header: cleanup
-		# Action: card to discard / exhaust / active powers etc)
-
-	pass
+	
 
 func _to_string():
 	return str(super._to_string()," ",player," plays ",card)

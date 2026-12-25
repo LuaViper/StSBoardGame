@@ -2,7 +2,8 @@ class_name AbstractCard
 
 var data={}
 var tags={}
-
+# gdscript supposedly preserves dictionary order but better safe than sorry
+var tag_order=[]
 
 static var next_id = 0
 var id
@@ -11,7 +12,10 @@ var id
 var internal_name
 
 var location:CardGroup=null		#refers to hand, draw pile, discard pile, powers, reward pile, etc
+
 var owner:AbstractPlayer = null
+# The player who plays the card, even if the card belongs to someone else.
+var player:AbstractPlayer = null 
 
 var is_glowing=false
 var glow_timer=0.0
@@ -22,7 +26,7 @@ var flash_list=[]
 var energy_cost
 
 func _init(data_:Dictionary):
-	self.data=data_
+	self.data=data_	
 	#TODO LATER: this breaks if next_id rolls over max int
 	self.id = next_id; next_id+=1
 	self.internal_name = self.data.id
@@ -53,6 +57,7 @@ func load_quick_implementation():
 						format[tokens2[i]]=true
 			var tag=CardTextHelper.create_tag(name,self,value,format)
 			tags[name.to_lower()]=tag
+			tag_order.append(tag)
 	#TODO: upgrade logic probably gets handled here too
 		
 func get_text():
@@ -75,6 +80,29 @@ func get_text():
 func get_energy_cost(player):
 	return energy_cost
 
+func populate_pay_and_resolve(context:CardPlay):
+	populate_resolve(context)
+	pass
+
+func populate_pay(context:CardPlay):
+	#TODO: valid play check, energy check, move card to Play zone
+	pass
+
+# Protected function. CardPlay should call populate_pay_and_resolve instead.
+func populate_resolve(context:CardPlay):
+	#TODO: check quickimplementation tags.
+	# if tags do NOT contain Custom, can handle everything from tags
+	if(tags.has("custom")):
+		assert(false,"TEMP: break -- custom tag")
+	for tag in tag_order:
+		tag.do(context)
+	
+	pass
+
+func populate_cleanup(context:CardPlay):
+	#TODO: check quickimplementation tags
+	#	by default, card goes to discard pile if no cleanup-related tags exist
+	pass
 
 func cannot_be_played(player:AbstractPlayer):
 	# Return value may contain an error message for the player.

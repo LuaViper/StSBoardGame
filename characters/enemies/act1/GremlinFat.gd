@@ -1,4 +1,4 @@
-class_name GremlinFat extends AbstractCharacter
+class_name GremlinFat extends AbstractCreature
 
 func load_character(node):
 	node.load_character("images/monsters/theBottom/fatGremlin/skeleton.atlas", 

@@ -1,6 +1,6 @@
 class_name CardTag
 
-var card=null
+var card:AbstractCard=null
 
 var name
 var auto=true
@@ -45,5 +45,5 @@ func get_color_prefix()->String:
 	else:
 		return ""
 
-func do(context:AbstractGameAction):
-	print("WARNING: called tag ",name,".do() but that tag's do() was never overridden")
+func do(context:CardPlay)->void:
+	AssertHelper.Assert(false,str("Called tag ",name,".do() but that tag's do() was never overridden"))

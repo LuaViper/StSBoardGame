@@ -56,6 +56,7 @@ func _ready():
 	get_window().size_changed.connect(_on_window_size_changed)
 	ScreenSizeHelper.on_resize(DisplayServer.window_get_size())
 	Globals.main = main
+	Globals.gameplay_loop = %GameplayLoop
 	Globals.camera_pivot = %CameraPivot
 	Globals.player_perspective_camera = %PlayerPerspectiveCamera3D
 	Globals.card_tray = preload("res://card_tray.tscn").instantiate().with_data(Globals.dungeon.test_player)

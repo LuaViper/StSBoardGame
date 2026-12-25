@@ -1,7 +1,9 @@
-class_name AbstractPlayer extends AbstractCharacter
+class_name AbstractPlayer extends AbstractCreature
 
-
-
+func _init():
+	self._uses_shared_block_limit = false
+	self._uses_physical_block_tokens = false
+	self.max_block = 20
 
 func _to_string():
 	#TODO: _to_string is NYI for abstractplayer
@@ -9,9 +11,9 @@ func _to_string():
 
 var id:int
 
-var _human:AbstractHuman = null
-func get_human()->AbstractHuman:
-	return _human
+var _humans = []
+func get_humans()->AbstractHuman:
+	return _humans
 
 var _decisions:Array[AbstractDecision] = []
 	
@@ -28,7 +30,7 @@ var draw_pile:CardGroup = CardGroup.new()
 var limbo:CardGroup = CardGroup.new() # refers to the location of cards that are currently resolving. Slightly different from VG.
 var discard_pile:CardGroup = CardGroup.new()
 var exhaust_pile:CardGroup = CardGroup.new()
-var powers:CardGroup = CardGroup.new()
+var powers_zone:CardGroup = CardGroup.new()
 
 ########### NOT CURRENTLY USED: ######################
 ## The stack of cards created when you quickly drag multiple cards past the drop line.
@@ -51,14 +53,17 @@ var miracles = []
 # References to physical orb slots. Orb slots in turn contain references to physical cubes.
 var orb_slots = []
 
+# If invalidate_count > 0, player queued a card that shouldn't have been queueable
+var _invalidate_count:int = 0
 
-func get_current_decision()->AbstractDecision:
-	return _decisions.front()
 
-func get_current_human_decision()->AbstractDecision:	
-	var human:AbstractHuman = get_human()
-	AssertHelper.Assert(human,"Character "+self._to_string()+" does not have a Human assigned to them")
-	return human.get_current_decision()
+#func get_current_decision()->AbstractDecision:
+	#return _decisions.front()
+#
+#func get_current_human_decision()->AbstractDecision:	
+	#var human:AbstractHuman = get_human()
+	#AssertHelper.Assert(human,"Character "+self._to_string()+" does not have a Human assigned to them")
+	#return human.get_current_decision()
 
 func create_starter_cards_from_library():
 	var result = []
@@ -114,4 +119,10 @@ func attempt_play_card(card:AbstractCard):
 		#TODO: result is either false or contains an error message;
 		#	communicate error message to player
 		pass
+	pass
+	
+func mark_as_invalidated(play:AbstractPlayerAction):
+	self._invalidated = true
+	
+	#TODO: if player belongs to THIS computer, send revalidate message
 	pass
